@@ -1,0 +1,1608 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>✨ Guia Mágico Disney Orlando — Família Orlando</title>
+
+<!-- Fonts & Icons -->
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600;800&family=Fredoka:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script src="https://kit.fontawesome.com/a2e0e6ad5b.js" crossorigin="anonymous"></script>
+
+<style>
+:root{
+--magic-blue: #1e3a8a; --disney-blue: #0066cc; --magic-purple: #7c3aed; --disney-gold: #fbbf24; --disney-red: #dc2626; --fairy-pink: #f472b6; --enchanted-green: #10b981; --castle-gray: #64748b; --dream-white: #f8fafc; --night-sky: #0f172a; --glass-magic: rgba(255,255,255,0.1); --card-glow: rgba(251,191,36,0.08); --text-light: #e2e8f0; --text-muted: #94a3b8;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html,body{
+height:100%; font-family:'Nunito',system-ui,Arial; color:var(--text-light); background: linear-gradient(135deg, var(--night-sky) 0%, var(--magic-blue) 50%, var(--disney-blue) 100%); overflow-x:hidden; scroll-behavior: smooth;
+}
+a{color:inherit}
+
+/* Fundo mágico */
+.magic-bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;}
+.floating-stars{position:absolute;width:100%;height:100%;}
+.star{position:absolute;background: radial-gradient(circle, #fff, var(--disney-gold));border-radius:50%;animation: twinkle 3s ease-in-out infinite alternate;}
+@keyframes twinkle{0%{opacity:0.3; transform:scale(0.8)}100%{opacity:1; transform:scale(1.2)}}
+
+/* Container */
+.container{max-width:1400px;margin:0 auto;padding:20px;position:relative;z-index:10;}
+
+/* Cabeçalho */
+.magic-header{
+text-align:center;padding:40px 20px;border-radius:25px;margin-bottom:30px;position:relative;overflow:hidden;
+background: linear-gradient(135deg, var(--glass-magic), rgba(124,58,237,0.05));
+border:1px solid var(--glass-magic);
+backdrop-filter: blur(20px);
+box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+}
+.magic-header::before{
+content:'';position:absolute;inset:0;
+background: linear-gradient(45deg, transparent 30%, rgba(251,191,36,0.03) 50%, transparent 70%);
+pointer-events:none;
+}
+.main-title{
+font-family:'Fredoka',cursive;font-size:3.2rem;font-weight:600;margin-bottom:15px;
+background: linear-gradient(135deg, var(--disney-gold), var(--fairy-pink), var(--disney-blue));
+-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+animation: magical-glow 4s ease-in-out infinite alternate;
+}
+@keyframes magical-glow{0%{filter:brightness(1)}100%{filter:brightness(1.2) saturate(1.2)}}
+.subtitle{font-size:1.1rem;color:var(--text-muted);margin-bottom:25px;}
+.family-info{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:10px;}
+.info-badge{
+background: linear-gradient(135deg, var(--card-glow), rgba(16,185,129,0.08));
+padding:10px 16px;border-radius:14px;border:1px solid var(--glass-magic);font-size:0.95rem;
+display:flex;align-items:center;gap:8px;
+}
+
+/* Navegação */
+.magic-nav{
+background: linear-gradient(135deg, var(--glass-magic), rgba(124,58,237,0.08));
+backdrop-filter:blur(20px);border-radius:20px;padding:12px;margin-bottom:28px;border:1px solid var(--glass-magic);
+box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+}
+.nav-menu{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;}
+.nav-btn{
+background: linear-gradient(135deg, transparent, var(--glass-magic));
+border:1px solid var(--glass-magic);padding:10px 14px;border-radius:14px;color:var(--text-light);
+cursor:pointer;transition: transform .2s, box-shadow .2s, color .2s;font-weight:600;position:relative;
+}
+.nav-btn:hover{transform: translateY(-2px);box-shadow: 0 10px 25px rgba(251,191,36,0.25);color:var(--night-sky);}
+.nav-btn.active{background: linear-gradient(135deg, var(--disney-gold), var(--fairy-pink));color:var(--night-sky);}
+.nav-btn:focus{outline:2px solid var(--disney-gold);outline-offset:2px;}
+
+/* Sub navegação (dias) */
+.sub-nav{
+background: linear-gradient(135deg, var(--glass-magic), rgba(16,185,129,0.05));
+backdrop-filter:blur(15px);border:1px solid var(--glass-magic);border-radius:15px;padding:10px;margin-bottom:16px;
+box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+}
+.sub-nav-menu{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;}
+.sub-nav-btn{
+background: transparent;border:1px solid var(--glass-magic);padding:8px 12px;border-radius:10px;color:var(--text-light);
+cursor:pointer;transition: transform .2s, box-shadow .2s, color .2s;font-size:0.9rem;
+}
+.sub-nav-btn:hover{transform: translateY(-2px);box-shadow: 0 6px 15px rgba(16,185,129,0.3);color:white;}
+.sub-nav-btn.active{background: linear-gradient(135deg, var(--enchanted-green), var(--disney-blue));color:white;font-weight:700;}
+.sub-nav-btn:focus{outline:2px solid var(--enchanted-green);outline-offset:2px;}
+
+/* Sub navegação parques */
+.park-nav{
+background: linear-gradient(135deg, var(--glass-magic), rgba(251,191,36,0.05));
+backdrop-filter:blur(15px);border:1px solid var(--glass-magic);border-radius:15px;padding:10px;margin-bottom:16px;
+box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+}
+.park-nav-menu{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;}
+.park-nav-btn{
+background: transparent;border:1px solid var(--glass-magic);padding:6px 10px;border-radius:8px;color:var(--text-light);
+cursor:pointer;transition: transform .2s, box-shadow .2s, color .2s;font-size:0.85rem;
+}
+.park-nav-btn:hover{transform: translateY(-2px);box-shadow: 0 6px 15px rgba(251,191,36,0.3);color:white;}
+.park-nav-btn.active{background: linear-gradient(135deg, var(--disney-gold), var(--fairy-pink));color:var(--night-sky);font-weight:700;}
+.park-nav-btn:focus{outline:2px solid var(--disney-gold);outline-offset:2px;}
+
+/* Layout */
+.content-wrapper{display:grid;grid-template-columns:1fr 350px;gap:24px;}
+.main-content{
+background: linear-gradient(135deg, var(--glass-magic), rgba(16,185,129,0.03));
+backdrop-filter:blur(20px);border-radius:20px;padding:24px;border:1px solid var(--glass-magic);
+box-shadow: 0 20px 60px rgba(0,0,0,0.2);min-height:600px;
+}
+.sidebar{
+background: linear-gradient(135deg, var(--glass-magic), rgba(220,38,38,0.05));
+backdrop-filter:blur(20px);border-radius:20px;padding:20px;border:1px solid var(--glass-magic);
+box-shadow: 0 20px 60px rgba(0,0,0,0.2);height:fit-content;
+}
+.content-panel{display:none;animation: fadeInUp 0.5s ease-out;}
+.content-panel.active{display:block;}
+@keyframes fadeInUp{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:translateY(0);}}
+.section-title{font-family:'Fredoka',cursive;font-size:1.8rem;color:var(--disney-gold);margin-bottom:18px;display:flex;align-items:center;gap:10px;}
+.section-title::before{content:'✨';font-size:1.4rem;}
+
+/* Painéis de parques */
+.park-panel{display:none;animation: fadeInUp 0.5s ease-out;}
+.park-panel.active{display:block;}
+
+/* Painéis de dias */
+.day-panel{display:none;animation: fadeInUp 0.5s ease-out;}
+.day-panel.active{display:block;}
+
+/* Cards genéricos */
+.magic-card{
+background: linear-gradient(135deg, var(--card-glow), rgba(124,58,237,0.05));
+border:1px solid var(--glass-magic);border-radius:15px;padding:18px;margin-bottom:18px;transition:transform .2s, box-shadow .2s;
+}
+.magic-card:hover{transform: translateY(-3px);box-shadow: 0 15px 40px rgba(251,191,36,0.12);}
+.card-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:12px;flex-wrap:wrap;}
+.card-title{font-family:'Fredoka',cursive;font-size:1.25rem;color:var(--disney-gold);}
+.magic-btn{
+background: linear-gradient(135deg, var(--disney-blue), var(--magic-purple));border:none;padding:10px 14px;border-radius:12px;color:white;
+cursor:pointer;font-weight:700;transition:transform .2s, box-shadow .2s;display:inline-flex;align-items:center;gap:8px;
+}
+.magic-btn:hover{transform: translateY(-2px);box-shadow: 0 8px 20px rgba(30,58,138,0.35);filter:brightness(1.05);}
+.magic-btn:focus{outline:2px solid var(--disney-gold);outline-offset:2px;}
+
+/* Roteiro parques - Estilos específicos */
+.roteiro-meta{color:var(--text-muted);font-size:0.9rem;margin-bottom:12px;font-style:italic;}
+.roteiro-bloco{margin-bottom:12px;padding:12px;border-left:4px solid var(--disney-gold);border-radius:8px;background:linear-gradient(135deg, var(--card-glow), rgba(124,58,237,0.03));}
+.roteiro-hora{font-weight:700;color:var(--disney-gold);margin-bottom:6px;font-size:1rem;}
+.roteiro-list{margin:6px 0 0 18px;padding:0;list-style:none;}
+.roteiro-list li{margin-bottom:6px;position:relative;padding-left:8px;}
+.roteiro-list li:before{content:'•';color:var(--fairy-pink);font-weight:bold;position:absolute;left:-8px;}
+
+/* Grids e info cards */
+.info-grid{display:grid;grid-template-columns:repeat(auto-fit, minmax(280px, 1fr));gap:14px;}
+.info-card{
+background:rgba(255,255,255,0.03);padding:14px;border-radius:10px;border:1px solid rgba(255,255,255,0.08);
+}
+.info-title{color:var(--disney-gold);margin-bottom:8px;font-weight:800;}
+.tips-list{list-style:none;padding:0;margin:0;display:grid;gap:8px;}
+.tips-list li{display:flex;align-items:center;gap:8px;}
+.tips-list i{color:var(--disney-gold);}
+
+/* Tabelas */
+.magic-table{width:100%;border-collapse:collapse;border-radius:12px;overflow:hidden;background: rgba(15,23,42,0.28);}
+.magic-table th{background: linear-gradient(135deg, var(--disney-gold), var(--fairy-pink));color:var(--night-sky);padding:10px;font-weight:800;text-align:left;}
+.magic-table td{padding:10px;border-bottom:1px solid rgba(255,255,255,0.1);color:var(--text-light);}
+.magic-table tr:hover{background:rgba(251,191,36,0.08);}
+
+/* Elementos específicos */
+.flight-card{background: linear-gradient(135deg, var(--card-glow), rgba(6,182,212,0.05));border:1px solid var(--glass-magic);border-radius:15px;padding:18px;margin-bottom:18px;}
+.flight-route{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;gap:8px;flex-wrap:wrap;}
+.flight-point{text-align:center;flex:1;min-width:140px;}
+.flight-code{font-size:1.6rem;font-weight:800;color:var(--disney-gold);margin-bottom:4px;}
+.flight-city{font-size:1rem;color:var(--text-light);margin-bottom:3px;}
+.flight-time{font-size:0.9rem;color:var(--text-muted);}
+.flight-arrow{font-size:1.3rem;color:var(--fairy-pink);}
+.flight-details{display:grid;grid-template-columns:repeat(auto-fit, minmax(180px, 1fr));gap:10px;margin-top:10px;}
+.detail-item{background:rgba(255,255,255,0.03);padding:12px;border-radius:10px;text-align:center;border:1px solid rgba(255,255,255,0.06);}
+.detail-label{font-size:0.78rem;color:var(--text-muted);margin-bottom:4px;text-transform:uppercase;letter-spacing:0.4px;}
+.detail-value{font-size:1rem;font-weight:700;color:var(--text-light);}
+.day-card{background: linear-gradient(135deg, var(--card-glow), rgba(244,114,182,0.05));border:1px solid var(--glass-magic);border-radius:15px;padding:18px;margin-bottom:18px;}
+.day-header{display:flex;align-items:center;gap:12px;margin-bottom:10px;flex-wrap:wrap;}
+.day-date{background: linear-gradient(135deg, var(--disney-gold), var(--fairy-pink));color:var(--night-sky);padding:6px 12px;border-radius:10px;font-weight:800;font-size:1rem;}
+.day-title{font-family:'Fredoka',cursive;font-size:1.2rem;color:var(--text-light);}
+.schedule-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px;}
+.schedule-item{background:rgba(255,255,255,0.03);padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.06);}
+.schedule-time{font-size:0.8rem;color:var(--text-muted);margin-bottom:6px;text-transform:uppercase;letter-spacing:0.4px;}
+.schedule-activity{font-size:0.98rem;color:var(--text-light);line-height:1.5;}
+.insurance-card{background: linear-gradient(135deg, var(--card-glow), rgba(220,38,38,0.05));border:1px solid var(--glass-magic);border-radius:15px;padding:18px;margin-bottom:18px;}
+.insurance-number{background: linear-gradient(135deg, var(--disney-red), var(--fairy-pink));color:white;padding:10px 16px;border-radius:12px;font-weight:800;font-size:1rem;text-align:center;margin-bottom:14px;}
+.coverage-grid{display:grid;grid-template-columns:repeat(auto-fit, minmax(230px, 1fr));gap:12px;margin:10px 0;}
+.coverage-item{background:rgba(255,255,255,0.03);padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.06);}
+.coverage-label{font-size:0.9rem;color:var(--text-muted);margin-bottom:4px;}
+.coverage-value{font-size:1.02rem;font-weight:700;color:var(--text-light);}
+.contact-info{background:rgba(16,185,129,0.08);padding:12px;border-radius:10px;margin-top:10px;border:1px solid rgba(16,185,129,0.18);}
+
+/* Reserva de restaurante */
+.reservation-card{background: linear-gradient(135deg, var(--card-glow), rgba(251,191,36,0.05));border:1px solid var(--glass-magic);border-radius:15px;padding:18px;margin-bottom:18px;}
+.reservation-header{background: linear-gradient(135deg, var(--disney-gold), var(--fairy-pink));color:var(--night-sky);padding:10px 16px;border-radius:12px;font-weight:800;font-size:1rem;text-align:center;margin-bottom:14px;}
+.reservation-details{display:grid;grid-template-columns:repeat(auto-fit, minmax(200px, 1fr));gap:12px;margin:10px 0;}
+
+/* Sidebar */
+.quick-info{background:var(--card-glow);padding:14px;border-radius:12px;margin-bottom:16px;border:1px solid rgba(255,255,255,0.08);}
+.info-item{display:flex;align-items:center;gap:10px;margin-bottom:10px;font-size:0.95rem;}
+.info-icon{width:30px;height:30px;background: linear-gradient(135deg, var(--disney-gold), var(--fairy-pink));border-radius:8px;display:flex;align-items:center;justify-content:center;color:var(--night-sky);font-weight:bold;}
+.magic-toggle{display:flex;align-items:center;gap:10px;background:var(--card-glow);padding:8px 12px;border-radius:25px;margin:10px 0;border:1px solid rgba(255,255,255,0.08);}
+.toggle-switch{width:50px;height:25px;background:var(--castle-gray);border-radius:25px;position:relative;cursor:pointer;transition:background 0.25s ease;}
+.toggle-switch.active{background:var(--enchanted-green);}
+.toggle-switch::after{content:'';width:20px;height:20px;background:white;border-radius:50%;position:absolute;top:2.5px;left:2.5px;transition:transform 0.25s ease;}
+.toggle-switch.active::after{transform:translateX(25px);}
+
+/* Sparkles & Fireworks */
+.sparkle{position:fixed;pointer-events:none;z-index:5;font-size:12px;color:var(--disney-gold);animation: sparkleFloat 3s ease-out forwards;}
+@keyframes sparkleFloat{0%{opacity:1;transform:translateY(0) scale(1);}100%{opacity:0;transform:translateY(-100px) scale(0.5);}}
+.fireworks-canvas{position:fixed;inset:0;pointer-events:none;z-index:8;display:none;}
+
+/* Responsivo */
+@media(max-width:1024px){
+.content-wrapper{grid-template-columns:1fr;}
+}
+@media(max-width:768px){
+.nav-btn{padding:8px 10px;font-size:0.9rem}
+.main-title{font-size:2.4rem}
+.family-info{gap:8px}
+.flight-route{flex-direction:column;gap:12px}
+.flight-arrow{transform:rotate(90deg)}
+.schedule-grid{grid-template-columns:1fr}
+.sub-nav-btn{padding:6px 10px;font-size:0.82rem}
+}
+@media(max-width:420px){
+.main-title{font-size:2rem}
+.nav-btn{font-size:0.85rem}
+.info-badge{font-size:0.9rem}
+}
+</style>
+</head>
+<body>
+<!-- Fundo mágico -->
+<div class="magic-bg" aria-hidden="true">
+<div class="floating-stars" id="starsContainer">
+</div>
+</div>
+
+<div class="container">
+<!-- Cabeçalho -->
+<header class="magic-header" role="banner">
+<h1 class="main-title">🏰 Guia Mágico Disney Orlando</h1>
+<p class="subtitle">Uma aventura inesquecível pela magia da Disney</p>
+<div class="family-info" aria-label="Informações da família">
+<div class="info-badge"><i class="fas fa-users" aria-hidden="true"></i> Paulo, Tatiana & Nathan</div>
+<div class="info-badge"><i class="fas fa-calendar" aria-hidden="true"></i> 23/11 - 06/12/2025</div>
+<div class="info-badge"><i class="fas fa-hotel" aria-hidden="true"></i> Celebration Suites (Reserva: 15KBDF)</div>
+<div class="info-badge"><i class="fas fa-child" aria-hidden="true"></i> Nathan: 102-107cm</div>
+</div>
+</header>
+
+<!-- Navegação principal -->
+<nav class="magic-nav" aria-label="Navegação principal">
+<div class="nav-menu">
+<button class="nav-btn active" data-panel="overview" aria-controls="overview" aria-expanded="true"><i class="fas fa-home" aria-hidden="true"></i> Visão Geral</button>
+<button class="nav-btn" data-panel="itinerary" aria-controls="itinerary" aria-expanded="false"><i class="fas fa-calendar-alt" aria-hidden="true"></i> Itinerário</button>
+<button class="nav-btn" data-panel="park-routes" aria-controls="park-routes" aria-expanded="false"><i class="fas fa-route" aria-hidden="true"></i> Roteiro Parques</button>
+<button class="nav-btn" data-panel="parks" aria-controls="parks" aria-expanded="false"><i class="fas fa-magic" aria-hidden="true"></i> Parques</button>
+<button class="nav-btn" data-panel="tickets" aria-controls="tickets" aria-expanded="false"><i class="fas fa-ticket-alt" aria-hidden="true"></i> Ingressos</button>
+<button class="nav-btn" data-panel="restaurants" aria-controls="restaurants" aria-expanded="false"><i class="fas fa-utensils" aria-hidden="true"></i> Restaurantes</button>
+<button class="nav-btn" data-panel="maps" aria-controls="maps" aria-expanded="false"><i class="fas fa-map" aria-hidden="true"></i> Mapas</button>
+<button class="nav-btn" data-panel="flight" aria-controls="flight" aria-expanded="false"><i class="fas fa-plane" aria-hidden="true"></i> Voos</button>
+<button class="nav-btn" data-panel="insurance" aria-controls="insurance" aria-expanded="false"><i class="fas fa-shield-alt" aria-hidden="true"></i> Seguro</button>
+<button class="nav-btn" data-panel="apps" aria-controls="apps" aria-expanded="false"><i class="fas fa-mobile-alt" aria-hidden="true"></i> Apps</button>
+</div>
+</nav>
+
+<!-- Conteúdo -->
+<div class="content-wrapper">
+<!-- Principal -->
+<main class="main-content" role="main">
+
+<!-- Visão Geral -->
+<section id="overview" class="content-panel active" aria-label="Resumo da viagem">
+<h2 class="section-title">Resumo da Viagem Mágica</h2>
+<div class="magic-card">
+<div class="card-header">
+<h3 class="card-title">📋 Confirmações Atuais</h3>
+<button class="magic-btn" id="pdfBtn"><i class="fas fa-download" aria-hidden="true"></i> Gerar PDF</button>
+</div>
+<div class="info-grid">
+<div class="info-card">
+<h4 class="info-title">🏨 Hotel</h4>
+<p><strong>Celebration Suites</strong><br>
+Reserva: <strong>15KBDF</strong><br>
+Check-in: 23/11 (~19h30)<br>
+Check-out: 06/12 (até 11h)</p>
+</div>
+<div class="info-card">
+<h4 class="info-title">🐋 SeaWorld</h4>
+<p><strong>Ordem:</strong> 11262611<br>
+2 dias + All-Day Dining<br>
+Primeiro uso: 25/11<br>
+Segundo dia: Aquatica</p>
+</div>
+</div>
+<div class="info-grid">
+<div class="info-card">
+<h4 class="info-title">🏰 Disney Parks</h4>
+<p><strong>Ticket:</strong> VC1RWT<br>
+4 dias - Primeiro uso: 26/11<br>
+Genie+ recomendado</p>
+</div>
+<div class="info-card">
+<h4 class="info-title">🎮 Universal</h4>
+<p>2 dias Park-to-Park<br>
++ 1 dia Epic Universe<br>
+Primeiro uso: 02/12</p>
+</div>
+</div>
+</div>
+
+<div class="magic-card">
+<div class="card-header">
+<h3 class="card-title">🎢 Próximos Destaques</h3>
+</div>
+<p><strong>25/11 - SeaWorld:</strong> All-Day Dining às 09:00. Comece por Sesame Street Land! (Pedido: 11262611)</p>
+<p><strong>26/11 - Aniversário Nathan:</strong> Animal Kingdom - PEÇA O BOTÃO DE ANIVERSÁRIO na entrada!</p>
+<p><strong>01/12 - Magic Kingdom:</strong> Dia especial com Fantasyland e celebração mágica.</p>
+<p><strong>03/12 - Aquatica:</strong> Segundo dia do SeaWorld - parque aquático ideal para Nathan.</p>
+</div>
+
+<div class="magic-card">
+<div class="card-header">
+<h3 class="card-title">🎯 Dicas Essenciais</h3>
+</div>
+<ul class="tips-list">
+<li><i class="fas fa-star" aria-hidden="true"></i> Chegue até 8h15 para rope drop nos parques Disney</li>
+<li><i class="fas fa-star" aria-hidden="true"></i> Use Genie+ no Magic Kingdom e Hollywood Studios</li>
+<li><i class="fas fa-star" aria-hidden="true"></i> All-Day Dining: podem comer a cada 90 minutos</li>
+<li><i class="fas fa-star" aria-hidden="true"></i> Use Hogwarts Express entre Universal e Islands</li>
+</ul>
+</div>
+</section>
+
+<!-- Roteiro Parques -->
+<section id="park-routes" class="content-panel" aria-label="Roteiro detalhado dos parques">
+<h2 class="section-title">Roteiro Parques Detalhado</h2>
+<nav class="park-nav" aria-label="Navegação por parques">
+<div class="park-nav-menu">
+<button class="park-nav-btn active" data-park="magic-kingdom">🏰 Magic Kingdom</button>
+<button class="park-nav-btn" data-park="epcot">🌐 EPCOT</button>
+<button class="park-nav-btn" data-park="hollywood-studios">🎬 Hollywood Studios</button>
+<button class="park-nav-btn" data-park="animal-kingdom">🦁 Animal Kingdom</button>
+<button class="park-nav-btn" data-park="universal-studios">🎥 Universal Studios</button>
+<button class="park-nav-btn" data-park="islands-adventure">🦖 Islands Adventure</button>
+<button class="park-nav-btn" data-park="epic-universe">🌌 Epic Universe</button>
+</div>
+</nav>
+
+<!-- Magic Kingdom -->
+<div id="park-magic-kingdom" class="park-panel active">
+<div class="magic-card">
+<h3 class="card-title">🏰 Magic Kingdom — 01/12/2025</h3>
+<div class="roteiro-meta">Foco: atrações familiares e encontros; sugestões de horários e locais</div>
+<div class="roteiro-bloco">
+<div class="roteiro-hora">09:00 – Abertura</div>
+<ul class="roteiro-list">
+<li>Let the Magic Begin – em frente ao Castelo</li>
+</ul>
+</div>
+<div class="roteiro-bloco">
+<div class="roteiro-hora">09:30–12:00 – Fantasyland</div>
+<ul class="roteiro-list">
+<li>Seven Dwarfs Mine Train (Rider Switch)</li>
+<li>Peter Pan's Flight</li>
+<li>It's a Small World</li>
+<li>Dumbo Flying Elephant</li>
+<li>The Barnstormer</li>
+</ul>
+</div>
+<div class="roteiro-bloco">
+<div class="roteiro-hora">12:00–13:00 – Encontros</div>
+<ul class="roteiro-list">
+<li>Enchanted Tales with Belle</li>
+<li>Encontro com Mickey</li>
+<li>Encontro com Minnie e amigos</li>
+</ul>
+</div>
+<div class="roteiro-bloco">
+<div class="roteiro-hora">13:00–14:00 – Almoço</div>
+<ul class="roteiro-list">
+<li>Columbia Harbour House ou Pinocchio Village Haus</li>
+</ul>
+</div>
+<div class="roteiro-bloco">
+<div class="roteiro-hora">14:00–15:30 – Liberty Square & Adventureland</div>
+<ul class="roteiro-list">
+<li>Haunted Mansion</li>
+<li>Pirates of the Caribbean</li>
+<li>Magic Carpet of Aladdin</li>
+</ul>
+</div>
+<div class="roteiro-bloco">
+<div class="roteiro-hora">15:30–17:00 – Tomorrowland</div>
+<ul class="roteiro-list">
+<li>Tomorrowland Speedway</li>
+<li>PeopleMover</li>
+<li>TRON Lightcycle Run (Rider Switch)</li>
+</ul>
+</div>
+<div class="roteiro-bloco">
+<div class="roteiro-hora">17:00–18:00 – Parada</div>
+<ul class="roteiro-list">
+<li>Festival of Fantasy Parade – melhor vista: Liberty Square</li>
+</ul>
+</div>
+<div class="roteiro-bloco">
+<div class="roteiro-hora">18:00–20:00 – Jantar e Encerramento</div>
+<ul class="roteiro-list">
+<li>Jantar: Crystal Palace ou Pecos Bill</li>
+<li>Happily Ever After – melhor vista: Central Plaza</li>
+</ul>
+</div>
+</div>
+</div>
+
+<!-- EPCOT -->
+<div id="park-epcot" class="park-panel">
+<div class="magic-card">
+<h3 class="card-title">🌐 EPCOT — 02/12/2025</h3>
+<div class="roteiro-meta">Foco: interação, shows e World Showcase</div>
+<div class="roteiro-bloco">
+<div class="roteiro-hora">09:00–10:30 – Abertura</div>
+<ul class="roteiro-list">
+<li>Moana: Journey of Water</li>
+<li>Encontro com Mickey</li>
+</ul>
+</div>
+<div class="roteiro-bloco">
+<div class="roteiro-hora">10:30–12:00 – Atrações com altura mínima</div>
+<ul class="roteiro-list">
+<li>Soarin Around the World (Rider Switch)</li>
+<li>The Seas with Nemo & Friends</li>
+</ul>
+</div>
+<div class="roteiro-bloco">
+<div class="roteiro-hora">12:00–13:00 – Almoço</div>
+<ul class="roteiro-list">
+<li>Sunshine Seasons ou Regal Eagle Smokehouse</li>
+</ul>
+</div>
+<div class="roteiro-bloco">
+<div class="roteiro-hora">13:00–15:30 – World Showcase</div>
+<ul class="roteiro-list">
+<li>Frozen Ever After</li>
+<li>Encontro com Elsa e Anna</li>
+<li>Encontros com Snow White e Belle</li>
+<li>Remy's Ratatouille Adventure</li>
+</ul>
+</div>
+<div class="roteiro-bloco">
+<div class="roteiro-hora">15:30–17:00 – Tecnologia</div>
+<ul class="roteiro-list">
+<li>Mission: SPACE (Rider Switch)</li>
+<li>Guardians of the Galaxy (Rider Switch)</li>
+</ul>
+</div>
+<div class="roteiro-bloco">
+<div class="roteiro-hora">17:00–18:00 – Lanche</div>
+<ul class="roteiro-list">
+<li>Karamell-Küche ou Les Halles Boulangerie</li>
+</ul>
+</div>
+<div class="roteiro-bloco">
+<div class="roteiro-hora">18:00–21:00 – Encerramento</div>
+<ul class="roteiro-list">
+<li>Kidcot Fun Stops</li>
+<li>Beauty and the Beast Sing-Along</li>
+<li>Luminous: The Symphony of Us – melhor vista: entre México e Canadá</li>
+</ul>
+</div>
+</div>
+</div>
+
+<!-- Hollywood Studios -->
+<div id="park-hollywood-studios" class="park-panel">
+<div class="magic-card">
+<h3 class="card-title">🎬 Hollywood Studios — 03/12/2025</h3>
+<div class="roteiro-meta">Foco: shows, encontros e áreas temáticas (Star Wars, Toy Story)</div>
+<div class="roteiro-bloco">
+<div class="roteiro-hora">09:00–10:30 – Abertura</div>
+<ul class="roteiro-list">
+<li>Mickey & Minnie's Runaway Railway</li>
+<li>Meet the Toys (Toy Story Land)</li>
+</ul>
+</div>
+<div class="roteiro-bloco">
+<div class="roteiro-hora">10:30–12:00 – Toy Story Land</div>
+<ul class="roteiro-list">
+<li>Slinky Dog Dash (97 cm) — usar Rider Switch</li>
+<li>Toy Story Mania — interativo</li>
+</ul>
+</div>
+<div class="roteiro-bloco">
+<div class="roteiro-hora">12:00–13:00 – Encontros e Frozen</div>
+<ul class="roteiro-list">
+<li>Meet Olaf</li>
+<li>Meet Disney Stars at Red Carpet Dreams</li>
+<li>Frozen Sing-Along Celebration</li>
+</ul>
+</div>
+<div class="roteiro-bloco">
+<div class="roteiro-hora">13:00–14:00 – Almoço</div>
+<ul class="roteiro-list">
+<li>Woody's Lunch Box ou Backlot Express</li>
+</ul>
+</div>
+<div class="roteiro-bloco">
+<div class="roteiro-hora">14:00–16:00 – Shows e experiências</div>
+<ul class="roteiro-list">
+<li>Beauty & the Beast Live on Stage</li>
+<li>Indiana Jones Epic Stunt Spectacular (opcional)</li>
+<li>Meet Pixar Pals at Pixar Plaza</li>
+</ul>
+</div>
+<div class="roteiro-bloco">
+<div class="roteiro-hora">16:00–17:30 – Galaxy's Edge</div>
+<ul class="roteiro-list">
+<li>Millennium Falcon: Smugglers Run (97 cm) — Rider Switch</li>
+<li>Star Wars: Rise of the Resistance (102 cm) — Rider Switch</li>
+</ul>
+</div>
+<div class="roteiro-bloco">
+<div class="roteiro-hora">17:30–18:30 – Lanche</div>
+<ul class="roteiro-list">
+<li>Milk Stand ou Kat Saka's Kettle</li>
+</ul>
+</div>
+<div class="roteiro-bloco">
+<div class="roteiro-hora">18:30–21:00 – Encerramento</div>
+<ul class="roteiro-list">
+<li>Fantasmic! — Sunset Blvd (chegar 30–45 min antes)</li>
+</ul>
+</div>
+</div>
+</div>
+
+<!-- Animal Kingdom -->
+<div id="park-animal-kingdom" class="park-panel">
+<div class="magic-card">
+<h3 class="card-title">🦁 Animal Kingdom — 04/12/2025</h3>
+<div class="roteiro-meta">Foco: natureza, safári e Pandora</div>
+<div class="roteiro-bloco">
+<div class="roteiro-hora">09:00–10:30 – Chegada</div>
+<ul class="roteiro-list">
+<li>Meet Mickey & Minnie at Adventure Outpost (Discovery Island)</li>
+<li>Tree of Life — fotos e observação</li>
+</ul>
+</div>
+<div class="roteiro-bloco">
+<div class="roteiro-hora">10:30–12:00 – Pandora</div>
+<ul class="roteiro-list">
+<li>Na'Vi River Journey — passeio suave</li>
+<li>Avatar Flight of Passage (112 cm) — usar Rider Switch</li>
+</ul>
+</div>
+<div class="roteiro-bloco">
+<div class="roteiro-hora">12:00–13:30 – Ásia</div>
+<ul class="roteiro-list">
+<li>Kali River Rapids (97 cm) — Rider Switch</li>
+<li>Expedition Everest (113 cm) — Rider Switch</li>
+<li>Maharajah Jungle Trek</li>
+</ul>
+</div>
+<div class="roteiro-bloco">
+<div class="roteiro-hora">13:30–14:30 – Almoço</div>
+<ul class="roteiro-list">
+<li>Yak & Yeti Local Foods Café ou Flame Tree Barbecue</li>
+</ul>
+</div>
+<div class="roteiro-bloco">
+<div class="roteiro-hora">14:30–16:00 – África</div>
+<ul class="roteiro-list">
+<li>Kilimanjaro Safari</li>
+<li>Festival of the Lion King</li>
+<li>Gorilla Falls Exploration Trail</li>
+</ul>
+</div>
+<div class="roteiro-bloco">
+<div class="roteiro-hora">16:00–17:30 – Dinoland</div>
+<ul class="roteiro-list">
+<li>Dinosaur (102 cm) — Rider Switch</li>
+<li>Finding Nemo: The Big Blue… and Beyond!</li>
+</ul>
+</div>
+<div class="roteiro-bloco">
+<div class="roteiro-hora">17:30–18:30 – Rafiki's Planet Watch</div>
+<ul class="roteiro-list">
+<li>Wildlife Express Train</li>
+<li>Conservation Station + Affection Section (atividade educativa)</li>
+</ul>
+</div>
+</div>
+</div>
+
+<!-- Universal Studios -->
+<div id="park-universal-studios" class="park-panel">
+<div class="magic-card">
+<h3 class="card-title">🎥 Universal Studios Florida — 05/12/2025</h3>
+<div class="roteiro-meta">Foco: famílias, simuladores e personagens</div>
+<div class="roteiro-bloco">
+<div class="roteiro-hora">09:00–10:30 – Abertura</div>
+<ul class="roteiro-list">
+<li>Meet the TRANSFORMERS (Production Central)</li>
+<li>Despicable Me Minion Mayhem (102 cm) — Rider Switch</li>
+<li>Villain-Con Minion Blast (opcional)</li>
+</ul>
+</div>
+<div class="roteiro-bloco">
+<div class="roteiro-hora">10:30–12:00 – Springfield & KidZone</div>
+<ul class="roteiro-list">
+<li>The Simpsons Ride (102 cm) — Rider Switch</li>
+<li>Kang & Kodos' Twirl 'n' Hurl</li>
+<li>E.T. Adventure (87 cm) — Nathan pode ir</li>
+<li>Meet SpongeBob SquarePants and Friends</li>
+</ul>
+</div>
+<div class="roteiro-bloco">
+<div class="roteiro-hora">12:00–13:00 – Almoço</div>
+<ul class="roteiro-list">
+<li>Louie's Italian Restaurant ou Minion Café</li>
+</ul>
+</div>
+<div class="roteiro-bloco">
+<div class="roteiro-hora">13:00–14:30 – DreamWorks Land</div>
+<ul class="roteiro-list">
+<li>Trolls Trollercoaster (92 cm) — Nathan pode ir</li>
+<li>Shrek's Swamp Meet</li>
+<li>DreamWorks Imagination Celebration Show</li>
+</ul>
+</div>
+<div class="roteiro-bloco">
+<div class="roteiro-hora">14:30–16:00 – Ação</div>
+<ul class="roteiro-list">
+<li>TRANSFORMERS: The Ride-3D (102 cm) — Rider Switch</li>
+<li>Fast & Furious – Supercharged (102 cm) — Rider Switch</li>
+</ul>
+</div>
+<div class="roteiro-bloco">
+<div class="roteiro-hora">16:00–17:30 – Mundo Mágico de Harry Potter</div>
+<ul class="roteiro-list">
+<li>Harry Potter and the Escape from Gringotts (107 cm) — Rider Switch</li>
+<li>Ollivanders e Knight Bus para fotos</li>
+</ul>
+</div>
+<div class="roteiro-bloco">
+<div class="roteiro-hora">17:30–19:00 – Lanche e encerramento</div>
+<ul class="roteiro-list">
+<li>Florean Fortescue's Ice Cream Parlour ou San Francisco Pastry Company</li>
+<li>The Blues Brothers Show (opcional)</li>
+</ul>
+</div>
+</div>
+</div>
+
+<!-- Islands of Adventure -->
+<div id="park-islands-adventure" class="park-panel">
+<div class="magic-card">
+<h3 class="card-title">🦖 Islands of Adventure — 06/12/2025</h3>
+<div class="roteiro-meta">Foco: Hogsmeade, Seuss Landing, Marvel e Jurassic</div>
+<div class="roteiro-bloco">
+<div class="roteiro-hora">09:00–10:30 – Hogsmeade</div>
+<ul class="roteiro-list">
+<li>Flight of the Hippogriff (92 cm) — Nathan pode ir</li>
+<li>Hogwarts Express (se Park-to-Park)</li>
+</ul>
+</div>
+<div class="roteiro-bloco">
+<div class="roteiro-hora">10:30–12:00 – Seuss Landing</div>
+<ul class="roteiro-list">
+<li>The High in the Sky Seuss Trolley Train Ride (92 cm)</li>
+<li>The Cat in the Hat (92 cm)</li>
+<li>One Fish, Two Fish, Red Fish, Blue Fish</li>
+<li>If I Ran The Zoo (play area)</li>
+</ul>
+</div>
+<div class="roteiro-bloco">
+<div class="roteiro-hora">12:00–13:00 – Almoço</div>
+<ul class="roteiro-list">
+<li>Circus McGurkus Café Stoo-pendous ou Three Broomsticks</li>
+</ul>
+</div>
+<div class="roteiro-bloco">
+<div class="roteiro-hora">13:00–14:30 – Marvel Super Hero Island</div>
+<ul class="roteiro-list">
+<li>Meet the Marvel Super Heroes</li>
+<li>The Amazing Adventures of Spider-Man (102 cm) — Rider Switch</li>
+</ul>
+</div>
+<div class="roteiro-bloco">
+<div class="roteiro-hora">14:30–16:00 – Toon Lagoon</div>
+<ul class="roteiro-list">
+<li>Me Ship, The Olive (playground)</li>
+<li>Popeye & Bluto's Bilge-Rat Barges (107 cm) — Rider Switch</li>
+</ul>
+</div>
+<div class="roteiro-bloco">
+<div class="roteiro-hora">16:00–17:30 – Jurassic Park</div>
+<ul class="roteiro-list">
+<li>Pteranodon Flyers (92–143 cm) — Nathan pode ir com adulto</li>
+<li>Raptor Encounter</li>
+<li>Camp Jurassic</li>
+<li>Jurassic Park Discovery Center</li>
+</ul>
+</div>
+<div class="roteiro-bloco">
+<div class="roteiro-hora">17:30–19:00 – Encerramento</div>
+<ul class="roteiro-list">
+<li>Jurassic Park River Adventure (107 cm) — Rider Switch</li>
+<li>Dudley Do-Right's Ripsaw Falls (112 cm) — Rider Switch</li>
+</ul>
+</div>
+</div>
+</div>
+
+<!-- Epic Universe -->
+<div id="park-epic-universe" class="park-panel">
+<div class="magic-card">
+<h3 class="card-title">🌌 Epic Universe — 07/12/2025</h3>
+<div class="roteiro-meta">Foco: Super Nintendo World, Celestial Park, Isle of Berk e Ministry of Magic</div>
+<div class="roteiro-bloco">
+<div class="roteiro-hora">09:00–10:30 – Celestial Park</div>
+<ul class="roteiro-list">
+<li>Constellation Carrousel — carrossel para todas as idades</li>
+<li>Astronomica — playground molhado</li>
+</ul>
+</div>
+<div class="roteiro-bloco">
+<div class="roteiro-hora">10:30–12:00 – Super Nintendo World</div>
+<ul class="roteiro-list">
+<li>Yoshi's Adventure (87 cm) — Nathan pode ir</li>
+<li>Mario Kart: Bowser's Challenge (102 cm) — Rider Switch</li>
+<li>Mine Cart Madness (Donkey Kong) (102 cm) — Rider Switch</li>
+<li>Encontros com Mario, Luigi, Peach e Toad</li>
+</ul>
+</div>
+<div class="roteiro-bloco">
+<div class="roteiro-hora">12:00–13:00 – Almoço</div>
+<ul class="roteiro-list">
+<li>Toadstool Café ou restaurante temático em Celestial Park</li>
+</ul>
+</div>
+<div class="roteiro-bloco">
+<div class="roteiro-hora">13:00–15:00 – Isle of Berk (Como Treinar o Seu Dragão)</div>
+<ul class="roteiro-list">
+<li>Hiccup's Wing Gliders (102 cm) — Rider Switch</li>
+<li>Fyre Drill — passeio de barco</li>
+<li>Viking Training Camp — playground</li>
+<li>Encontros com personagens (Banguela, Soluço, Astrid)</li>
+<li>The Untrainable Dragon — show de personagens</li>
+</ul>
+</div>
+<div class="roteiro-bloco">
+<div class="roteiro-hora">15:00–16:30 – Ministry of Magic</div>
+<ul class="roteiro-list">
+<li>Harry Potter and the Battle at the Ministry (102 cm) — Rider Switch</li>
+<li>Le Cirque Arcanus — espetáculo</li>
+</ul>
+</div>
+<div class="roteiro-bloco">
+<div class="roteiro-hora">16:30–17:30 – Dark Universe (opcional)</div>
+<ul class="roteiro-list">
+<li>Monsters Unchained: The Frankenstein Experiment (122 cm) — simulador</li>
+<li>Curse of the Werewolf (102 cm) — montanha-russa giratória</li>
+</ul>
+</div>
+<div class="roteiro-bloco">
+<div class="roteiro-hora">17:30–19:00 – Encerramento</div>
+<ul class="roteiro-list">
+<li>Inspiring Wand Magic — pontos interativos</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Itinerário -->
+<section id="itinerary" class="content-panel" aria-label="Itinerário detalhado">
+<h2 class="section-title">Itinerário Detalhado</h2>
+<nav class="sub-nav" aria-label="Navegação por dias">
+<div class="sub-nav-menu">
+<button class="sub-nav-btn active" data-day="23-11">23/11</button>
+<button class="sub-nav-btn" data-day="24-11">24/11</button>
+<button class="sub-nav-btn" data-day="25-11">25/11</button>
+<button class="sub-nav-btn" data-day="26-11">26/11</button>
+<button class="sub-nav-btn" data-day="27-11">27/11</button>
+<button class="sub-nav-btn" data-day="28-11">28/11</button>
+<button class="sub-nav-btn" data-day="29-11">29/11</button>
+<button class="sub-nav-btn" data-day="30-11">30/11</button>
+<button class="sub-nav-btn" data-day="01-12">01/12</button>
+<button class="sub-nav-btn" data-day="02-12">02/12</button>
+<button class="sub-nav-btn" data-day="03-12">03/12</button>
+<button class="sub-nav-btn" data-day="04-12">04/12</button>
+<button class="sub-nav-btn" data-day="05-12">05/12</button>
+<button class="sub-nav-btn" data-day="06-12">06/12</button>
+</div>
+</nav>
+
+<!-- Painéis de dias (mesmo conteúdo do seu original) -->
+<div id="day-23-11" class="day-panel active">
+<div class="day-card">
+<div class="day-header"><div class="day-date">23/11 - Sábado</div><div class="day-title">
+🛫 Dia da Partida</div></div>
+<div class="schedule-grid">
+<div class="schedule-item"><div class="schedule-time">Madrugada</div><div class="schedule-activity">• 04:00 - Saída de casa para aeroporto<br>• 06:15 - Embarque Azul AD 8706 (SDU)<br>• Conexão em VCP</div></div>
+<div class="schedule-item"><div class="schedule-time">Tarde/Noite</div><div class="schedule-activity">• 17:00 - Chegada em Orlando (MCO)<br>• ~19:30 - Check-in Celebration Suites (Reserva: 15KBDF)<br>• Jantar leve: CityWalk ou Disney Springs</div></div>
+</div>
+<div class="schedule-grid">
+<div class="schedule-item"><div class="schedule-time">Dicas do Dia</div><div class="schedule-activity">• Mantenha Nathan hidratado durante o voo<br>• Leve entretenimento para o avião<br>• Documentos e seguro viagem prontos<br>• Chip Claro Americas ativo</div></div>
+<div class="schedule-item"><div class="schedule-time">Hotel Info</div><div class="schedule-activity">• Celebration Suites<br>• 5820 W Irlo Bronson Memorial Hwy<br>• Kissimmee, FL 34746<br>• Reserva: <strong>15KBDF</strong></div></div>
+</div>
+</div>
+</div>
+
+<div id="day-24-11" class="day-panel">
+<div class="day-card">
+<div class="day-header"><div class="day-date">24/11 - Domingo</div><div class="day-title">🛒 Dia de Adaptação</div></div>
+<div class="schedule-grid">
+<div class="schedule-item"><div class="schedule-time">Manhã</div><div class="schedule-activity">• Café da manhã no hotel<br>• Descanso e recuperação do jet lag<br>• Compras essenciais: Walmart/Target</div></div>
+<div class="schedule-item"><div class="schedule-time">Tarde</div><div class="schedule-activity">• Explorar arredores do hotel<br>• Piscina do hotel com Nathan<br>• Planejamento dos próximos dias<br>• Configurar apps dos parques</div></div>
+</div>
+<div class="schedule-grid">
+<div class="schedule-item"><div class="schedule-time">Noite</div><div class="schedule-activity">• Jantar: Villaggio at Magic Village<br>• Dormir cedo para o SeaWorld amanhã</div></div>
+<div class="schedule-item"><div class="schedule-time">Dicas do Dia</div><div class="schedule-activity">• Não programe atividades pesadas<br>• Hidrate-se bastante<br>• Teste conectividade do chip<br>• Verifique ingressos e reservas</div></div>
+</div>
+</div>
+</div>
+
+<div id="day-25-11" class="day-panel">
+<div class="day-card">
+<div class="day-header"><div class="day-date">25/11 - Segunda</div><div class="day-title">🐋 SeaWorld Orlando</div></div>
+<div class="schedule-grid">
+<div class="schedule-item"><div class="schedule-time">Manhã</div><div class="schedule-activity">• 08:30 - Café da manhã rápido<br>• 09:00 - Chegada ao SeaWorld<br>• <strong>All-Day Dining ativado (Pedido: 11262611)</strong><br>• Primeira parada: Sesame Street Land</div></div>
+<div class="schedule-item"><div class="schedule-time">Tarde</div><div class="schedule-activity">• Dolphin Adventures (show com golfinhos)<br>• Almoço usando All-Day Dining (a cada 90min)<br>• Turtle Trek e Antarctica: Empire of the Penguin<br>• Peguem pulseira de identificação na entrada</div></div>
+</div>
+<div class="schedule-grid">
+<div class="schedule-item"><div class="schedule-time">Noite</div><div class="schedule-activity">• Retorno ao hotel para descanso<br>• Jantar leve no hotel ou proximidades</div></div>
+<div class="schedule-item"><div class="schedule-time">Dicas do Dia</div><div class="schedule-activity">• Horários: 09h–21h (alguns dias até 22h)<br>• All-Day Dining: refeição a cada 90 minutos<br>• Leve protetor solar e roupas extra<br>• Guarde recibos das refeições</div></div>
+</div>
+</div>
+</div>
+
+<div id="day-26-11" class="day-panel">
+<div class="day-card">
+<div class="day-header"><div class="day-date">26/11 - Terça</div><div class="day-title">🎂 Aniversário Nathan - Animal Kingdom</div></div>
+<div class="schedule-grid">
+<div class="schedule-item"><div class="schedule-time">Manhã</div><div class="schedule-activity">• 08:15 - Chegada para rope drop<br>• <strong>PEÇA O BOTÃO DE ANIVERSÁRIO na entrada!</strong><br>• <strong>Primeiro uso Disney Ticket: VC1RWT</strong><br>• Kilimanjaro Safaris (melhor horário para animais)<br>• Expedition Everest (se Nathan atingir altura)</div></div>
+<div class="schedule-item"><div class="schedule-time">Tarde</div><div class="schedule-activity">• Festival of the Lion King (show com AC)<br>• Almoço no parque<br>• Avatar Flight of Passage (se altura permitir)<br>• Na'vi River Journey (sem restrição)</div></div>
+</div>
+<div class="schedule-grid">
+<div class="schedule-item"><div class="schedule-time">Noite</div><div class="schedule-activity">• <strong>Celebração especial do aniversário!</strong><br>• Jantar leve<br>• Possível volta ao Hollywood Studios para Fantasmic!</div></div>
+<div class="schedule-item"><div class="schedule-time">Dicas Especiais</div><div class="schedule-activity">• <strong>Botão de aniversário = tratamento VIP</strong><br>• Safári pela manhã = mais animais ativos<br>• Use Genie+ se disponível<br>• Leve repelente<br>• Nathan: 102-107cm (verificar alturas)</div></div>
+</div>
+</div>
+</div>
+
+<div id="day-27-11" class="day-panel">
+<div class="day-card">
+<div class="day-header"><div class="day-date">27/11 - Quarta</div><div class="day-title">🦃 Thanksgiving - Compras</div></div>
+<div class="schedule-grid">
+<div class="schedule-item"><div class="schedule-time">Manhã/Tarde</div><div class="schedule-activity">• Mall at Millenia<br>• Aproveitamento das promoções de Thanksgiving<br>• Almoço no mall<br>• Compras de roupas e presentes</div></div>
+<div class="schedule-item"><div class="schedule-time">Noite</div><div class="schedule-activity">• Retorno ao hotel<br>• <strong>JANTAR ESPECIAL: Quarta-feira 26/11/2025 - 8:30pm</strong><br>• Quantidade de pessoas: 3<br>• Localização: Magic Village Resort<br>• 3151 Pantanal Ln, Kissimmee, FL 34747<br>• Code Gate: 1350<br>• Preparação para Hollywood Studios</div></div>
+</div>
+</div>
+</div>
+
+<div id="day-28-11" class="day-panel">
+<div class="day-card">
+<div class="day-header"><div class="day-date">28/11 - Quinta</div><div class="day-title">🎬 Disney's Hollywood Studios</div></div>
+<div class="schedule-grid">
+<div class="schedule-item"><div class="schedule-time">Manhã</div><div class="schedule-activity">• 08:15 - Chegada para rope drop<br>• Toy Story Land (Slinky Dog Dash - use Genie+)<br>• Toy Story Mania<br>• Mickey & Minnie's Runaway Railway</div></div>
+<div class="schedule-item"><div class="schedule-time">Tarde</div><div class="schedule-activity">• Star Wars: Galaxy's Edge<br>• Millennium Falcon: Smugglers Run<br>• Almoço temático<br>• The Twilight Zone Tower of Terror (se Nathan conseguir)</div></div>
+</div>
+<div class="schedule-grid">
+<div class="schedule-item"><div class="schedule-time">Noite</div><div class="schedule-activity">• Fantasmic! (show noturno)<br>• Jantar: 50's Prime Time Café</div></div>
+<div class="schedule-item"><div class="schedule-time">Dicas do Dia</div><div class="schedule-activity">• <strong>Use Genie+ obrigatório!</strong><br>• Reserve Fantasmic com antecedência<br>• Toy Story Land é perfeito para Nathan<br>• Chegada até 8h15 essencial</div></div>
+</div>
+</div>
+</div>
+
+<div id="day-29-11" class="day-panel">
+<div class="day-card">
+<div class="day-header"><div class="day-date">29/11 - Sexta</div><div class="day-title">🌍 EPCOT</div></div>
+<div class="schedule-grid">
+<div class="schedule-item"><div class="schedule-time">Manhã</div><div class="schedule-activity">• 08:15 - Chegada para rope drop<br>• Frozen Ever After (chegar cedo!)<br>• The Seas with Nemo & Friends<br>• Spaceship Earth</div></div>
+<div class="schedule-item"><div class="schedule-time">Tarde</div><div class="schedule-activity">• World Showcase (países)<br>• Almoço no México ou Noruega<br>• Remy's Ratatouille Adventure<br>• Test Track (Nathan no limite: 102cm!)</div></div>
+</div>
+<div class="schedule-grid">
+<div class="schedule-item"><div class="schedule-time">Noite</div><div class="schedule-activity">• EPCOT Forever (show noturno)<br>• Jantar no World Showcase</div></div>
+<div class="schedule-item"><div class="schedule-time">Dicas do Dia</div><div class="schedule-activity">• World Showcase é educativo para Nathan<br>• Muita caminhada - leve carrinho<br>• Experimente comidas dos países<br>• Test Track: verificar altura de Nathan</div></div>
+</div>
+</div>
+</div>
+
+<div id="day-30-11" class="day-panel">
+<div class="day-card">
+<div class="day-header"><div class="day-date">30/11 - Sábado</div><div class="day-title">🛍️ Outlets e Disney Springs</div></div>
+<div class="schedule-grid">
+<div class="schedule-item"><div class="schedule-time">Manhã/Tarde</div><div class="schedule-activity">• Vineland Premium Outlets<br>• Compras com descontos<br>• Almoço no outlet<br>• Mais compras de presentes</div></div>
+<div class="schedule-item"><div class="schedule-time">Noite</div><div class="schedule-activity">• Disney Springs<br>• Jantar temático<br>• World of Disney (loja oficial)<br>• Entretenimento noturno</div></div>
+</div>
+</div>
+</div>
+
+<div id="day-01-12" class="day-panel">
+<div class="day-card">
+<div class="day-header"><div class="day-date">01/12 - Domingo</div><div class="day-title">🏰 Magic Kingdom</div></div>
+<div class="schedule-grid">
+<div class="schedule-item"><div class="schedule-time">Manhã</div><div class="schedule-activity">• 08:15 - Chegada para rope drop<br>• Fantasyland primeiro<br>• Seven Dwarfs Mine Train (Nathan: 97cm ✅)<br>• Dumbo the Flying Elephant</div></div>
+<div class="schedule-item"><div class="schedule-time">Tarde</div><div class="schedule-activity">• Peter Pan's Flight<br>• It's a Small World<br>• Pirates of the Caribbean<br>• Haunted Mansion</div></div>
+</div>
+<div class="schedule-grid">
+<div class="schedule-item"><div class="schedule-time">Noite</div><div class="schedule-activity">• Jantar especial: Cinderella's Royal Table ou Crystal Palace<br>• Happily Ever After (fogos de artifício)</div></div>
+<div class="schedule-item"><div class="schedule-time">Dicas do Dia</div><div class="schedule-activity">• <strong>Use Genie+ obrigatório!</strong><br>• Fotos com personagens<br>• Reserve restaurante com antecedência<br>• Dia mágico no Magic Kingdom!</div></div>
+</div>
+</div>
+</div>
+
+<div id="day-02-12" class="day-panel">
+<div class="day-card">
+<div class="day-header"><div class="day-date">02/12 - Segunda</div><div class="day-title">🎮 Epic Universe (Universal)</div></div>
+<div class="schedule-grid">
+<div class="schedule-item"><div class="schedule-time">Manhã/Tarde</div><div class="schedule-activity">• 10:00 - Epic Universe (primeiro uso Universal)<br>• Super Nintendo World<br>• How to Train Your Dragon<br>• Classic Monsters<br>• Almoço temático no parque</div></div>
+<div class="schedule-item"><div class="schedule-time">Noite</div><div class="schedule-activity">• CityWalk<br>• Jantar e entretenimento<br>• Compras de souvenirs Universal</div></div>
+</div>
+<div class="schedule-grid">
+<div class="schedule-item"><div class="schedule-time">Horários</div><div class="schedule-activity">• Epic Universe: 10h–23h<br>• Chegar cedo para entrada<br>• Áreas infantis ideais para Nathan</div></div>
+<div class="schedule-item"><div class="schedule-time">Dicas do Dia</div><div class="schedule-activity">• Primeiro dia do ingresso Park-to-Park<br>• Super Nintendo World é imperdível<br>• Verifique altura mínima das atrações<br>• Use mobile order nos restaurantes</div></div>
+</div>
+</div>
+</div>
+
+<div id="day-03-12" class="day-panel">
+<div class="day-card">
+<div class="day-header"><div class="day-date">03/12 - Terça</div><div class="day-title">🏊 Aquatica (SeaWorld) + Chef Mickey's</div></div>
+<div class="schedule-grid">
+<div class="schedule-item"><div class="schedule-time">Manhã/Tarde</div><div class="schedule-activity">• <strong>Segundo dia do pacote SeaWorld</strong><br> • Aquatica - parque aquático<br>• Áreas infantis perfeitas para Nathan<br>• All-Day Dining ainda válido (verificar)</div></div>
+<div class="schedule-item"><div class="schedule-time">Noite</div><div class="schedule-activity">• Retorno ao hotel para descanso<br>• <strong>JANTAR ESPECIAL: Chef Mickey's</strong><br>• Wednesday, Dec 3, 2025<br>• Dinner at 8:30 PM<br>• Organizar malas para próximos dias</div></div>
+</div>
+<div class="schedule-grid">
+<div class="schedule-item"><div class="schedule-time">Dicas do Dia</div><div class="schedule-activity">• Leve troca de roupa e protetor solar<br>• Aquatica é mais relaxante que SeaWorld<br>• Ideal para descansar com Nathan<br>• Verifique se All-Day Dining funciona</div></div>
+<div class="schedule-item"><div class="schedule-time">Essenciais</div><div class="schedule-activity">• Toalhas (ou aluguel no local)<br>• Chinelos antiderrapantes<br>• Roupas de banho extras<br>• Câmera à prova d'água</div></div>
+</div>
+</div>
+</div>
+
+<div id="day-04-12" class="day-panel">
+<div class="day-card">
+<div class="day-header"><div class="day-date">04/12 - Quarta</div><div class="day-title">🧙‍♂️ Universal Studios</div></div>
+<div class="schedule-grid">
+<div class="schedule-item"><div class="schedule-time">Manhã/Tarde</div><div class="schedule-activity">• 09:00 - Universal Studios<br>• Diagon Alley (Harry Potter)<br>• Despicable Me (perfeito para Nathan)<br>• The Simpsons Ride<br>• Almoço temático</div></div>
+<div class="schedule-item"><div class="schedule-time">Noite</div><div class="schedule-activity">• CityWalk<br>• Jantar: Toothsome Chocolate Emporium<br>• Entretenimento noturno</div></div>
+</div>
+<div class="schedule-grid">
+<div class="schedule-item"><div class="schedule-time">Horários</div><div class="schedule-activity">• Universal Studios: 09h–19h<br>• Use Park-to-Park se quiser ir à Islands<br>• Hogwarts Express disponível</div></div>
+<div class="schedule-item"><div class="schedule-time">Dicas do Dia</div><div class="schedule-activity">• <strong>Park-to-Park ativo!</strong><br>• Hogwarts Express é ótimo para Nathan<br>• Despicable Me sem altura mínima<br>• Mobile order nos restaurantes</div></div>
+</div>
+</div>
+</div>
+
+<div id="day-05-12" class="day-panel">
+<div class="day-card">
+<div class="day-header"><div class="day-date">05/12 - Quinta</div><div class="day-title">🦕 Islands of Adventure</div></div>
+<div class="schedule-grid">
+<div class="schedule-item"><div class="schedule-time">Manhã/Tarde</div><div class="schedule-activity">• 09:00 - Islands of Adventure<br>• Seuss Landing (PERFEITO para Nathan!)<br>• The Cat in the Hat<br>• One Fish Two Fish<br>• Jurassic Park (cuidado com altura mínima)</div></div>
+<div class="schedule-item"><div class="schedule-time">Noite</div><div class="schedule-activity">• Hard Rock Café<br>• Última noite de diversão<br>• Compras finais de souvenirs<br>• Preparação para partida</div></div>
+</div>
+<div class="schedule-grid">
+<div class="schedule-item"><div class="schedule-time">Horários</div><div class="schedule-activity">• Islands of Adventure: 09h–19h<br>• Use Hogwarts Express para Universal<br>• Seuss Landing é imperdível</div></div>
+<div class="schedule-item"><div class="schedule-time">Dicas do Dia</div><div class="schedule-activity">• Seuss Landing ideal para Nathan<br>• Verifique alturas no Jurassic Park<br>• Última chance para souvenirs<br>• Organize bagagem à noite</div></div>
+</div>
+</div>
+</div>
+
+<div id="day-06-12" class="day-panel">
+<div class="day-card">
+<div class="day-header"><div class="day-date">06/12 - Sexta</div><div class="day-title">✈️ Dia da Partida</div></div>
+<div class="schedule-grid">
+<div class="schedule-item"><div class="schedule-time">Manhã</div><div class="schedule-activity">• Check-out até 11:00 (Celebration Suites)<br>• Últimas compras ou atividade leve<br>• Organização das bagagens<br>• Almoço de despedida</div></div>
+<div class="schedule-item"><div class="schedule-time">Tarde/Noite</div><div class="schedule-activity">• 15:30-16:00 - Saída do hotel para aeroporto<br>• 19:00 - Embarque Azul AD 8707 (MCO)<br>• Voo noturno de retorno</div></div>
+</div>
+<div class="schedule-grid">
+<div class="schedule-item"><div class="schedule-time">Dicas Finais</div><div class="schedule-activity">• Check-out até 11h (horário limite)<br>• Sair do hotel às 15h30-16h para folga<br>• Verificar peso das bagagens<br>• Check-in online 24h antes</div></div>
+<div class="schedule-item"><div class="schedule-time">Voo de Volta</div><div class="schedule-activity">• Azul AD 8707: MCO → VCP → SDU<br>• Conexão em Campinas<br>• Chegada Rio: 07/12 às 09h15<br>• Voo noturno: leve cobertor</div></div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Parques -->
+<section id="parks" class="content-panel" aria-label="Guia dos parques">
+<h2 class="section-title">Guia dos Parques</h2>
+
+<div class="magic-card">
+<div class="card-header">
+<h3 class="card-title">🐋 SeaWorld Orlando & Aquatica</h3>
+<div class="info-card"><small>Pedido: <strong>11262611</strong></small></div>
+</div>
+<table class="magic-table" aria-label="Atrações SeaWorld">
+<thead><tr><th>Atração/Show</th><th>Altura Mín.</th><th>Dica</th></tr></thead>
+<tbody>
+<tr><td>Sesame Street Land</td><td>Sem altura ✅</td><td>Perfeito para Nathan - comece aqui!</td></tr>
+<tr><td>Dolphin Adventures</td><td>Sem altura ✅</td><td>Show principal com golfinhos</td></tr>
+<tr><td>Turtle Trek</td><td>Sem altura ✅</td><td>Experiência 360° com tartarugas</td></tr>
+<tr><td>Antarctica: Empire of the Penguin</td><td>Sem altura ✅</td><td>Passeio com pinguins reais</td></tr>
+<tr><td>Aquatica (2º dia)</td><td>Áreas infantis ✅</td><td>Parque aquático - leve troca de roupa</td></tr>
+</tbody>
+</table>
+<div class="info-card">
+<strong>All-Day Dining:</strong> Refeição + snack/bebida a cada 90 minutos. Levem pulseira de identificação na entrada. Horários: 09h–21h (alguns dias até 22h).
+</div>
+</div>
+
+<div class="magic-card">
+<div class="card-header">
+<h3 class="card-title">🏰 Disney Parks - 4 dias</h3>
+<div class="info-card"><small>Ticket: <strong>VC1RWT</strong></small></div>
+</div>
+<table class="magic-table" aria-label="Parques Disney">
+<thead><tr><th>Parque</th><th>Data</th><th>Atrações Recomendadas</th></tr></thead>
+<tbody>
+<tr><td>Animal Kingdom</td><td>26/11</td><td>Kilimanjaro Safaris, Festival Lion King, Na'vi River Journey</td></tr>
+<tr><td>Hollywood Studios</td><td>28/11</td><td>Toy Story Land (Slinky Dog, Toy Story Mania) - <strong>Use Genie+</strong></td></tr>
+<tr><td>EPCOT</td><td>29/11</td><td>Frozen Ever After, Seas with Nemo, World Showcase</td></tr>
+<tr><td>Magic Kingdom</td><td>01/12</td><td>Fantasyland, Seven Dwarfs, Dumbo - <strong>Use Genie+</strong></td></tr>
+</tbody>
+</table>
+<div class="info-card">
+<strong>Dicas Disney:</strong> Chegue até 8h15 para rope drop. Use Genie+ no Magic Kingdom e Hollywood Studios. Nathan (102-107cm) consegue várias atrações!
+</div>
+</div>
+
+<div class="magic-card">
+<div class="card-header"><h3 class="card-title">🧙‍♂️ Universal Studios & Islands + Epic</h3></div>
+<table class="magic-table" aria-label="Parques Universal">
+<thead><tr><th>Parque</th><th>Data</th><th>Horários</th><th>Destaque</th></tr></thead>
+<tbody>
+<tr><td>Epic Universe</td><td>02/12</td><td>10h–23h</td><td>Super Nintendo World - chegue cedo</td></tr>
+<tr><td>Universal Studios</td><td>04/12</td><td>09h–19h</td><td>Diagon Alley, Despicable Me (sem altura)</td></tr>
+<tr><td>Islands of Adventure</td><td>05/12</td><td>09h–19h</td><td>Seuss Landing - PERFEITO para Nathan!</td></tr>
+</tbody>
+</table>
+<div class="info-card">
+<strong>Park-to-Park:</strong> Use o Hogwarts Express entre Universal e Islands - ótima experiência para Nathan! Despicable Me e Seuss Landing sem restrição de altura.
+</div>
+</div>
+</section>
+
+<!-- Ingressos -->
+<section id="tickets" class="content-panel" aria-label="Ingressos e reservas">
+<h2 class="section-title">Ingressos & Reservas</h2>
+
+<div class="magic-card">
+<div class="card-header">
+<h3 class="card-title">🐋 SeaWorld Orlando + Aquatica</h3>
+</div>
+<div class="info-card">
+<p><strong>🎟️ Ordem/Reserva:</strong> <span style="color:var(--disney-gold);font-weight:800;">11262611</span></p>
+</div>
+<div class="coverage-grid">
+<div class="coverage-item"><div class="coverage-label">🎫 Ingresso</div><div class="coverage-value">2 dias + All-Day Dining<br>para 3 pessoas</div></div>
+<div class="coverage-item"><div class="coverage-label">📅 Primeiro uso</div><div class="coverage-value">25/11/2025</div></div>
+<div class="coverage-item"><div class="coverage-label">🕘 Horários</div><div class="coverage-value">09h–21h<br>(alguns dias até 22h)</div></div>
+<div class="coverage-item"><div class="coverage-label">💡 All-Day Dining</div><div class="coverage-value">Refeição a cada 90min<br>Leve pulseira de ID</div></div>
+</div>
+</div>
+
+<div class="magic-card">
+<div class="card-header"><h3 class="card-title">🏰 Disney Parks</h3></div>
+<div class="info-card">
+<p><strong>🎫 Nº Ticket:</strong> <span style="color:var(--disney-gold);font-weight:800;">VC1RWT</span></p>
+</div>
+<div class="coverage-grid">
+<div class="coverage-item"><div class="coverage-label">📅 Primeiro uso</div><div class="coverage-value">26/11/2025</div></div>
+<div class="coverage-item"><div class="coverage-label">🎠 Parques previstos</div><div class="coverage-value">26/nov – Animal Kingdom<br>28/nov – Hollywood Studios<br>29/nov – EPCOT<br>01/dez – Magic Kingdom</div></div>
+<div class="coverage-item"><div class="coverage-label">💡 Recomendação</div><div class="coverage-value">Genie+ nos dias Magic Kingdom e Hollywood Studios</div></div>
+<div class="coverage-item"><div class="coverage-label">🕐 Chegada</div><div class="coverage-value">Até 8h15 para rope drop</div></div>
+</div>
+</div>
+
+<div class="magic-card">
+<div class="card-header"><h3 class="card-title">🧙‍♂️ Universal + Epic Universe</h3></div>
+<div class="coverage-grid">
+<div class="coverage-item"><div class="coverage-label">🎫 Ingresso</div><div class="coverage-value">2 dias Park-to-Park<br>+ 1 dia Epic Universe</div></div>
+<div class="coverage-item"><div class="coverage-label">📅 Primeiro uso</div><div class="coverage-value">02/12/2025</div></div>
+<div class="coverage-item"><div class="coverage-label">📅 Datas previstas</div><div class="coverage-value">02/dez – Epic Universe (10h–23h)<br>04/dez – Universal Studios (09h–19h)<br>05/dez – Islands Adventure (09h–19h)</div></div>
+<div class="coverage-item"><div class="coverage-label">💡 Park-to-Park</div><div class="coverage-value">Hogwarts Express entre Universal e Islands<br>Ótimo para Nathan!</div></div>
+</div>
+</div>
+</section>
+
+<!-- Restaurantes -->
+<section id="restaurants" class="content-panel" aria-label="Restaurantes com personagens">
+<h2 class="section-title">Restaurantes & Reservas</h2>
+
+<div class="reservation-card">
+<div class="reservation-header">🍽️ Reservas Confirmadas</div>
+<div class="reservation-details">
+<div class="coverage-item"><div class="coverage-label">📅 Data</div><div class="coverage-value">Quarta-feira 26/11/2025</div></div>
+<div class="coverage-item"><div class="coverage-label">🕘 Hora</div><div class="coverage-value">8:30 PM</div></div>
+<div class="coverage-item"><div class="coverage-label">👥 Pessoas</div><div class="coverage-value">3 pessoas</div></div>
+<div class="coverage-item"><div class="coverage-label">📍 Localização</div><div class="coverage-value">Magic Village Resort<br>3151 Pantanal Ln<br>Kissimmee, FL 34747<br>Code Gate: 1350</div></div>
+</div>
+</div>
+
+<div class="reservation-card">
+<div class="reservation-header">🐭 Chef Mickey's Restaurant</div>
+<div class="reservation-details">
+<div class="coverage-item"><div class="coverage-label">📅 Data</div><div class="coverage-value">Wednesday, Dec 3, 2025</div></div>
+<div class="coverage-item"><div class="coverage-label">🕘 Hora</div><div class="coverage-value">Dinner at 8:30 PM</div></div>
+<div class="coverage-item"><div class="coverage-label">🏨 Local</div><div class="coverage-value">Disney's Contemporary Resort</div></div>
+<div class="coverage-item"><div class="coverage-label">🎭 Personagens</div><div class="coverage-value">Mickey, Minnie, Donald<br>Goofy & Pluto</div></div>
+</div>
+</div>
+
+<div class="magic-card">
+<h3 class="card-title">🍳 Outros Restaurantes com Personagens</h3>
+<table class="magic-table" aria-label="Tabela de restaurantes">
+<thead><tr><th>Restaurante</th><th>Personagens</th><th>Preço</th><th>Reserva</th></tr></thead>
+<tbody>
+<tr><td>Crystal Palace</td><td>Pooh & Amigos</td><td>~$52</td><td><a class="magic-btn" target="_blank" href="https://disneyworld.disney.go.com/dining/magic-kingdom/crystal-palace/">Reservar</a></td></tr>
+<tr><td>Akershus</td><td>Princesas Disney</td><td>~$59</td><td><a class="magic-btn" target="_blank" href="https://disneyworld.disney.go.com/dining/epcot/akershus-royal-banquet-hall/">Reservar</a></td></tr>
+<tr><td>'Ohana Breakfast</td><td>Lilo & Stitch</td><td>~$53</td><td><a class="magic-btn" target="_blank" href="https://disneyworld.disney.go.com/dining/polynesian-resort/ohana/">Reservar</a></td></tr>
+<tr><td>Cinderella's Royal Table</td><td>Princesas Disney</td><td>~$84</td><td><a class="magic-btn" target="_blank" href="https://disneyworld.disney.go.com/dining/magic-kingdom/cinderella-royal-table/">Reservar</a></td></tr>
+</tbody>
+</table>
+<p style="margin-top:10px;font-size:0.9rem;color:var(--text-muted);">Dica: Reservas Disney podem ser feitas 60 dias antes para hóspedes de hotéis Disney, ou use restaurantes fora do complexo via OpenTable/Resy para maior disponibilidade.</p>
+</div>
+</section>
+
+<!-- Mapas -->
+<section id="maps" class="content-panel" aria-label="Mapas e rotas">
+<h2 class="section-title">Mapas e Rotas</h2>
+
+<div class="magic-card">
+<h3 class="card-title">🗺️ Rotas do Celebration Suites</h3>
+<p class="text-muted"><strong>Endereço do Hotel:</strong> 5820 W Irlo Bronson Memorial Highway, Kissimmee, FL 34746 — <strong>Reserva:</strong> 15KBDF</p>
+<div class="info-grid">
+<a class="magic-btn" target="_blank" href="https://www.google.com/maps/dir/5820+W+Irlo+Bronson+Memorial+Highway,+Kissimmee,+FL+34746/Magic+Kingdom+Park"><i class="fas fa-route"></i> Para Magic Kingdom</a>
+<a class="magic-btn" target="_blank" href="https://www.google.com/maps/dir/5820+W+Irlo+Bronson+Memorial+Highway,+Kissimmee,+FL+34746/EPCOT"><i class="fas fa-route"></i> Para EPCOT</a>
+<a class="magic-btn" target="_blank" href="https://www.google.com/maps/dir/5820+W+Irlo+Bronson+Memorial+Highway,+Kissimmee,+FL+34746/Disney's+Hollywood+Studios"><i class="fas fa-route"></i> Para Hollywood Studios</a>
+<a class="magic-btn" target="_blank" href="https://www.google.com/maps/dir/5820+W+Irlo+Bronson+Memorial+Highway,+Kissimmee,+FL+34746/Disney's+Animal+Kingdom"><i class="fas fa-route"></i> Para Animal Kingdom</a>
+<a class="magic-btn" target="_blank" href="https://www.google.com/maps/dir/5820+W+Irlo+Bronson+Memorial+Highway,+Kissimmee,+FL+34746/SeaWorld+Orlando"><i class="fas fa-route"></i> Para SeaWorld</a>
+<a class="magic-btn" target="_blank" href="https://www.google.com/maps/dir/5820+W+Irlo+Bronson+Memorial+Highway,+Kissimmee,+FL+34746/Universal+Studios+Florida"><i class="fas fa-route"></i> Para Universal</a>
+<a class="magic-btn" target="_blank" href="https://www.google.com/maps/dir/5820+W+Irlo+Bronson+Memorial+Highway,+Kissimmee,+FL+34746/Vineland+Premium+Outlets"><i class="fas fa-route"></i> Para Vineland Outlets</a>
+<a class="magic-btn" target="_blank" href="https://www.google.com/maps/dir/5820+W+Irlo+Bronson+Memorial+Highway,+Kissimmee,+FL+34746/Disney+Springs"><i class="fas fa-route"></i> Para Disney Springs</a>
+</div>
+</div>
+
+<div class="magic-card">
+<h3 class="card-title">📍 Mapa Interativo</h3>
+<iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3522.2!2d-81.4676!3d28.4774!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x88e77ee431a8b36d%3A0x8b6f3bb14cbd7c9f!2s5820%20W%20Irlo%20Bronson%20Memorial%20Hwy%2C%20Kissimmee%2C%20FL%2034746!5e0!3m2!1sen!2sus!4v1637000000000" width="100%" height="400" style="border:0;border-radius:12px;" allowfullscreen="" loading="lazy" title="Mapa do hotel">
+</iframe>
+</div>
+</section>
+
+<!-- Voos -->
+<section id="flight" class="content-panel" aria-label="Informações de voo">
+<h2 class="section-title">Informações Completas de Voo</h2>
+
+<div class="flight-card">
+<div class="card-header"><h3 class="card-title">✈️ Voo de Ida - 23/11/2025</h3></div>
+<div class="flight-route">
+<div class="flight-point"><div class="flight-code">SDU</div><div class="flight-city">Rio de Janeiro</div><div class="flight-time">06:15 - Embarque</div></div>
+<div class="flight-arrow">✈️</div>
+<div class="flight-point"><div class="flight-code">VCP</div><div class="flight-city">Campinas</div><div class="flight-time">Conexão</div></div>
+<div class="flight-arrow">✈️</div>
+<div class="flight-point"><div class="flight-code">MCO</div><div class="flight-city">Orlando</div><div class="flight-time">17:00 - Chegada</div></div>
+</div>
+<div class="flight-details">
+<div class="detail-item"><div class="detail-label">Voo Principal</div><div class="detail-value">Azul AD 8706</div></div>
+<div class="detail-item"><div class="detail-label">Aeronave</div><div class="detail-value">A330-900neo</div></div>
+<div class="detail-item"><div class="detail-label">Saída de Casa</div><div class="detail-value">04:00</div></div>
+<div class="detail-item"><div class="detail-label">Check-in Hotel</div><div class="detail-value">~19:30</div></div>
+</div>
+<div class="info-card">
+<h4 class="info-title">📋 Dicas para o Voo de Ida</h4>
+<ul class="tips-list">
+<li>Saída de casa às 04:00 para chegada ao aeroporto</li>
+<li>Embarque SDU às 06:15 - chegue com 2h de antecedência</li>
+<li>Conexão VCP - confirme terminal e tempo</li>
+<li>Chegada MCO 17:00 - previsão check-in hotel 19h30</li>
+<li>Leve entretenimento para Nathan no voo longo</li>
+</ul>
+</div>
+</div>
+
+<div class="flight-card">
+<div class="card-header"><h3 class="card-title">🛬 Voo de Volta - 06-07/12/2025</h3></div>
+<div class="flight-route">
+<div class="flight-point"><div class="flight-code">MCO</div><div class="flight-city">Orlando</div><div class="flight-time">19:00 - Embarque</div></div>
+<div class="flight-arrow">✈️</div>
+<div class="flight-point"><div class="flight-code">VCP</div><div class="flight-city">Campinas</div><div class="flight-time">Conexão</div></div>
+<div class="flight-arrow">✈️</div>
+<div class="flight-point"><div class="flight-code">SDU</div><div class="flight-city">Rio de Janeiro</div><div class="flight-time">07/12 09:15 - Chegada</div></div>
+</div>
+<div class="flight-details">
+<div class="detail-item"><div class="detail-label">Voo Principal</div><div class="detail-value">Azul AD 8707</div></div>
+<div class="detail-item"><div class="detail-label">Check-out Hotel</div><div class="detail-value">Até 11:00</div></div>
+<div class="detail-item"><div class="detail-label">Saída do Hotel</div><div class="detail-value">15:30-16:00</div></div>
+<div class="detail-item"><div class="detail-label">Check-in Online</div><div class="detail-value">24h antes</div></div>
+</div>
+<div class="contact-info">
+<h4 style="color:var(--enchanted-green);margin-bottom:10px;">📋 Dicas para o Voo de Volta</h4>
+<ul class="tips-list">
+<li>Check-out hotel até 11h (limite máximo)</li>
+<li>Saia do hotel entre 15h30-16h para folga</li>
+<li>Embarque MCO às 19h - chegue com 3h de antecedência</li>
+<li>Voo noturno: leve cobertor e travesseiro</li>
+<li>Organize compras nas bagagens com antecedência</li>
+</ul>
+</div>
+<div style="margin-top:10px;">
+<a href="https://www.voeazul.com.br/" class="magic-btn" target="_blank" style="width:100%;justify-content:center;"><i class="fas fa-plane" aria-hidden="true"></i> Gerenciar Reservas Azul</a>
+</div>
+</div>
+</section>
+
+<!-- Seguro -->
+<section id="insurance" class="content-panel" aria-label="Seguro viagem">
+<h2 class="section-title">Seguro Viagem (Visa / AIG)</h2>
+
+<div class="insurance-card">
+<div class="insurance-number">Bilhete / Travel Certificate: <strong>16011-0001-69-258145731</strong></div>
+<h4 class="info-title">🛡️ Principais Coberturas</h4>
+<div class="coverage-grid">
+<div class="coverage-item"><div class="coverage-label">Despesas médicas/hospitalares (DMHO)</div><div class="coverage-value">US$ 175.000</div></div>
+<div class="coverage-item"><div class="coverage-label">Despesas odontológicas</div><div class="coverage-value">US$ 7.500</div></div>
+<div class="coverage-item"><div class="coverage-label">Repatriação / Translado Médico</div><div class="coverage-value">US$ 100.000</div></div>
+<div class="coverage-item"><div class="coverage-label">Translado de corpo</div><div class="coverage-value">US$ 100.000</div></div>
+<div class="coverage-item"><div class="coverage-label">Perda / roubo de bagagem</div><div class="coverage-value">US$ 3.500</div></div>
+<div class="coverage-item"><div class="coverage-label">Atraso de bagagem</div><div class="coverage-value">US$ 600</div></div>
+<div class="coverage-item"><div class="coverage-label">Cancelamento de viagem</div><div class="coverage-value">US$ 4.500</div></div>
+</div>
+<div class="contact-info">
+<h4 style="color:var(--enchanted-green);margin-bottom:10px;">📞 Contatos 24h / Suporte</h4>
+<div class="coverage-grid">
+<div class="coverage-item"><div class="coverage-label">Brasil (0800)</div><div class="coverage-value">0800 891 3679</div></div>
+<div class="coverage-item"><div class="coverage-label">EUA/Canadá (toll-free)</div><div class="coverage-value">+1 800 396 9665</div></div>
+<div class="coverage-item"><div class="coverage-label">Email (sinistros/benefícios)</div><div class="coverage-value">benefits@ap-visa.com</div></div>
+<div class="coverage-item"><div class="coverage-label">Bilhete/Referência</div><div class="coverage-value">16011-0001-69-258145731</div></div>
+</div>
+</div>
+<div class="info-card">
+<strong>⚠️ Importante:</strong> Para acionar o seguro, ligue à central antes de autorizar procedimentos quando possível. Mantenha o número do bilhete sempre acessível. Consulte os termos completos para exclusões e franquias específicas.
+</div>
+</div>
+</section>
+
+<!-- Apps -->
+<section id="apps" class="content-panel" aria-label="Aplicativos essenciais">
+<h2 class="section-title">Apps Essenciais</h2>
+
+<div class="info-grid">
+<div class="magic-card">
+<h3 class="card-title">📱 Disney & Parques</h3>
+<ul class="tips-list">
+<li><strong>My Disney Experience</strong> — Reservas, Genie+, mapas Disney</li>
+<li><strong>Universal Orlando App</strong> — Mobile order, Express Pass</li>
+<li><strong>SeaWorld Orlando</strong> — All-Day Dining, shows, mapas</li>
+</ul>
+</div>
+
+<div class="magic-card">
+<h3 class="card-title">🛍️ Compras & Cupons</h3>
+<ul class="tips-list">
+<li><strong>ShopSimon</strong> — Cupons para outlets</li>
+<li><strong>Rakuten</strong> — Cashback em compras online</li>
+<li><strong>Groupon</strong> — Ofertas especiais</li>
+</ul>
+</div>
+
+<div class="magic-card">
+<h3 class="card-title">🚗 Transporte & Navegação</h3>
+<ul class="tips-list">
+<li><strong>Google Maps</strong> — Navegação offline</li>
+<li><strong>Uber/Lyft</strong> — Transporte alternativo</li>
+<li><strong>Disney Transportation</strong> — Ônibus, monorail, barcos</li>
+</ul>
+</div>
+</div>
+</section>
+
+</main>
+
+<!-- Sidebar -->
+<aside class="sidebar" role="complementary" aria-label="Informações rápidas">
+<div class="quick-info">
+<h3 style="color:var(--disney-gold);margin-bottom:12px;font-family:'Fredoka',cursive;"><i class="fas fa-star" aria-hidden="true"></i> Info Rápida</h3>
+<div class="info-item"><div class="info-icon">📅</div><div><strong>Período:</strong><br><small>23/11 → 06/12/2025</small></div></div>
+<div class="info-item"><div class="info-icon">🏨</div><div><strong>Hotel:</strong><br><small>Celebration Suites<br><strong>Reserva: 15KBDF</strong><br>5820 W Irlo Bronson Memorial Hwy</small></div></div>
+<div class="info-item"><div class="info-icon">👶</div><div><strong>Nathan:</strong><br><small>102-107cm (4-5 anos)<br>Várias atrações liberadas!</small></div></div>
+<div class="info-item"><div class="info-icon">✈️</div><div><strong>Voos Azul:</strong><br><small>Ida: AD 8706 (06:15-17:00)<br>Volta: AD 8707 (19:00-09:15+1)</small></div></div>
+</div>
+
+<div class="quick-info">
+<h3 style="color:var(--disney-gold);margin-bottom:12px;font-family:'Fredoka',cursive;"><i class="fas fa-ticket-alt" aria-hidden="true"></i> Ingressos & Códigos</h3>
+<div style="font-size:0.95rem;line-height:1.7;">
+<strong>🐋 SeaWorld:</strong> 11262611<br>
+<strong>🏰 Disney (4d):</strong> VC1RWT<br>
+<strong>🎢 Universal/Epic:</strong> Park-to-Park<br>
+<strong>🛡️ Seguro:</strong> 16011-0001-69-258145731
+</div>
+</div>
+
+<div class="quick-info">
+<h3 style="color:var(--disney-gold);margin-bottom:12px;font-family:'Fredoka',cursive;"><i class="fas fa-mobile-alt" aria-hidden="true"></i> Comunicação</h3>
+<div style="font-size:0.95rem;">
+<strong>📡 Chip:</strong> Claro Brasil<br>
+<small style="color:var(--text-muted);">Pacote Américas ativo — Verificar cobertura EUA antes da viagem</small>
+</div>
+</div>
+
+<div class="quick-info">
+<h3 style="color:var(--disney-gold);margin-bottom:12px;font-family:'Fredoka',cursive;"><i class="fas fa-magic" aria-hidden="true"></i> Controles Mágicos</h3>
+<div class="magic-toggle"><span>🎵 Som Ambiente</span><div class="toggle-switch" id="soundToggle" role="switch" aria-checked="false" tabindex="0"></div></div>
+<div class="magic-toggle"><span>✨ Efeitos Visuais</span><div class="toggle-switch active" id="effectsToggle" role="switch" aria-checked="true" tabindex="0"></div></div>
+<button class="magic-btn" id="fireworksBtn" style="width:100%;margin-top:10px;"><i class="fas fa-star" aria-hidden="true"></i> Fogos de Artifício!</button>
+</div>
+
+<div class="quick-info">
+<h3 style="color:var(--disney-gold);margin-bottom:12px;font-family:'Fredoka',cursive;"><i class="fas fa-phone" aria-hidden="true"></i> Emergência 24h</h3>
+<div style="font-size:0.95rem;line-height:1.6;">
+<strong>🛡️ Seguro:</strong> 0800 891 3679<br>
+<strong>✈️ Azul:</strong> +55 4003-1118<br>
+<strong>🏰 Disney:</strong> (407) 939-5277<br>
+<strong>🎢 Universal:</strong> (407) 363-8000<br>
+<strong>🐋 SeaWorld:</strong> (407) 545-5550
+</div>
+</div>
+
+<div class="quick-info">
+<h3 style="color:var(--disney-gold);margin-bottom:12px;font-family:'Fredoka',cursive;"><i class="fas fa-lightbulb" aria-hidden="true"></i> Lembretes Importantes</h3>
+<ul class="tips-list">
+<li>✅ Check-in hotel: ~19h30 (23/11)</li>
+<li>✅ Check-out hotel: até 11h (06/12)</li>
+<li>🎂 Botão aniversário Nathan (26/11)</li>
+<li>🎟️ All-Day Dining: a cada 90min</li>
+<li>⚡ Genie+ obrigatório: Magic Kingdom + Hollywood</li>
+<li>🚂 Hogwarts Express com Park-to-Park</li>
+</ul>
+</div>
+</aside>
+
+</div>
+</div>
+
+<!-- Canvas fogos -->
+<canvas id="fireworksCanvas" class="fireworks-canvas"></canvas>
+
+<script>
+// JavaScript otimizado e consolidado
+document.addEventListener('DOMContentLoaded', function() {
+    
+    // Navegação principal
+    const navBtns = document.querySelectorAll('.nav-btn');
+    const panels = document.querySelectorAll('.content-panel');
+    
+    navBtns.forEach(btn => {
+        btn.addEventListener('click', function() {
+            // Remove ativo de todos
+            navBtns.forEach(b => {
+                b.classList.remove('active');
+                b.setAttribute('aria-expanded', 'false');
+            });
+            panels.forEach(p => p.classList.remove('active'));
+            
+            // Ativa o clicado
+            btn.classList.add('active');
+            btn.setAttribute('aria-expanded', 'true');
+            
+            const id = btn.dataset.panel;
+            const target = document.getElementById(id);
+            if (target) {
+                target.classList.add('active');
+            }
+        });
+    });
+    
+    // Sub-navegação (dias do itinerário)
+    const subBtns = document.querySelectorAll('.sub-nav-btn');
+    const dayPanels = document.querySelectorAll('.day-panel');
+    
+    subBtns.forEach(btn => {
+        btn.addEventListener('click', function() {
+            subBtns.forEach(b => b.classList.remove('active'));
+            dayPanels.forEach(p => p.classList.remove('active'));
+            
+            btn.classList.add('active');
+            const dayId = 'day-' + btn.dataset.day;
+            const target = document.getElementById(dayId);
+            if (target) {
+                target.classList.add('active');
+            }
+        });
+    });
+    
+    // Navegação dos parques
+    const parkBtns = document.querySelectorAll('.park-nav-btn');
+    const parkPanels = document.querySelectorAll('.park-panel');
+    
+    parkBtns.forEach(btn => {
+        btn.addEventListener('click', function() {
+            parkBtns.forEach(b => b.classList.remove('active'));
+            parkPanels.forEach(p => p.classList.remove('active'));
+            
+            btn.classList.add('active');
+            const parkId = 'park-' + btn.dataset.park;
+            const target = document.getElementById(parkId);
+            if (target) {
+                target.classList.add('active');
+            }
+        });
+    });
+    
+    // Estrelas flutuantes
+    function createStars() {
+        const starsContainer = document.getElementById('starsContainer');
+        const starCount = 50;
+        
+        for (let i = 0; i < starCount; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            star.style.left = Math.random() * 100 + '%';
+            star.style.top = Math.random() * 100 + '%';
+            star.style.width = star.style.height = (Math.random() * 3 + 1) + 'px';
+            star.style.animationDelay = Math.random() * 3 + 's';
+            star.style.animationDuration = (Math.random() * 2 + 2) + 's';
+            starsContainer.appendChild(star);
+        }
+    }
+    
+    // Controles mágicos
+    const soundToggle = document.getElementById('soundToggle');
+    const effectsToggle = document.getElementById('effectsToggle');
+    const fireworksBtn = document.getElementById('fireworksBtn');
+    
+    if (soundToggle) {
+        soundToggle.addEventListener('click', function() {
+            soundToggle.classList.toggle('active');
+            const isActive = soundToggle.classList.contains('active');
+            soundToggle.setAttribute('aria-checked', isActive);
+        });
+    }
+    
+    if (effectsToggle) {
+        effectsToggle.addEventListener('click', function() {
+            effectsToggle.classList.toggle('active');
+            const isActive = effectsToggle.classList.contains('active');
+            effectsToggle.setAttribute('aria-checked', isActive);
+            
+            // Toggle efeitos visuais
+            const magicBg = document.querySelector('.magic-bg');
+            if (magicBg) {
+                magicBg.style.display = isActive ? 'block' : 'none';
+            }
+        });
+    }
+    
+    // Fogos de artifício
+    if (fireworksBtn) {
+        fireworksBtn.addEventListener('click', function() {
+            createFireworks();
+        });
+    }
+    
+    function createFireworks() {
+        const canvas = document.getElementById('fireworksCanvas');
+        if (!canvas) return;
+        
+        canvas.style.display = 'block';
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        
+        const fireworks = [];
+        const particles = [];
+        
+        function createFirework() {
+            return {
+                x: Math.random() * canvas.width,
+                y: canvas.height,
+                targetY: Math.random() * canvas.height * 0.5,
+                speed: Math.random() * 3 + 2,
+                color: `hsl(${Math.random() * 360}, 100%, 60%)`
+            };
+        }
+        
+        function createParticle(x, y, color) {
+            return {
+                x: x,
+                y: y,
+                vx: (Math.random() - 0.5) * 8,
+                vy: (Math.random() - 0.5) * 8,
+                life: 1,
+                decay: Math.random() * 0.02 + 0.01,
+                color: color
+            };
+        }
+        
+        function animate() {
+            ctx.fillStyle = 'rgba(15, 23, 42, 0.1)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            
+            // Adicionar fogos
+            if (Math.random() < 0.1) {
+                fireworks.push(createFirework());
+            }
+            
+            // Animar fogos
+            for (let i = fireworks.length - 1; i >= 0; i--) {
+                const fw = fireworks[i];
+                fw.y -= fw.speed;
+                
+                ctx.beginPath();
+                ctx.arc(fw.x, fw.y, 2, 0, Math.PI * 2);
+                ctx.fillStyle = fw.color;
+                ctx.fill();
+                
+                if (fw.y <= fw.targetY) {
+                    // Explosão
+                    for (let j = 0; j < 30; j++) {
+                        particles.push(createParticle(fw.x, fw.y, fw.color));
+                    }
+                    fireworks.splice(i, 1);
+                }
+            }
+            
+            // Animar partículas
+            for (let i = particles.length - 1; i >= 0; i--) {
+                const p = particles[i];
+                p.x += p.vx;
+                p.y += p.vy;
+                p.vy += 0.1; // gravidade
+                p.life -= p.decay;
+                
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, 2, 0, Math.PI * 2);
+                ctx.fillStyle = p.color.replace('60%', `${p.life * 60}%`);
+                ctx.fill();
+                
+                if (p.life <= 0) {
+                    particles.splice(i, 1);
+                }
+            }
+            
+            if (fireworks.length > 0 || particles.length > 0) {
+                requestAnimationFrame(animate);
+            } else {
+                canvas.style.display = 'none';
+            }
+        }
+        
+        animate();
+        
+        // Auto-esconder após 10 segundos
+        setTimeout(() => {
+            canvas.style.display = 'none';
+        }, 10000);
+    }
+    
+    // Sparkles ao clicar
+    document.addEventListener('click', function(e) {
+        if (effectsToggle && effectsToggle.classList.contains('active')) {
+            createSparkle(e.clientX, e.clientY);
+        }
+    });
+    
+    function createSparkle(x, y) {
+        const sparkle = document.createElement('div');
+        sparkle.className = 'sparkle';
+        sparkle.textContent = '✨';
+        sparkle.style.left = x + 'px';
+        sparkle.style.top = y + 'px';
+        document.body.appendChild(sparkle);
+        
+        setTimeout(() => {
+            sparkle.remove();
+        }, 3000);
+    }
+    
+    // Inicializar estrelas
+    createStars();
+    
+    // Acessibilidade - navegação por teclado
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Enter' || e.key === ' ') {
+            const activeElement = document.activeElement;
+            if (activeElement.classList.contains('toggle-switch')) {
+                e.preventDefault();
+                activeElement.click();
+            }
+        }
+    });
+    
+});
+</script>
+
+</body>
+</html>
